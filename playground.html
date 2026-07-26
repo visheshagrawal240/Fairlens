@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Fairness Playground | FairLens</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-scale-balanced"></i>
+
+<h2>FairLens</h2>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="ethics.html">AI Ethics</a></li>
+
+<li><a href="tools.html">Fairness Tools</a></li>
+
+<li><a class="active" href="playground.html">Playground</a></li>
+
+<li><a href="casestudies.html">Resources</a></li>
+
+</ul>
+
+<a href="tools.html" class="explore-btn">
+
+Tools
+
+</a>
+
+</nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<span class="badge">
+
+Interactive Learning
+
+</span>
+
+<h1>
+
+AI Fairness
+
+<span>
+
+Playground
+
+</span>
+
+</h1>
+
+<p>
+
+Experiment with different fairness metrics and understand
+how AI models are evaluated using ethical principles.
+
+</p>
+
+</div>
+
+<div class="hero-card">
+
+<h3>
+
+Metrics Available
+
+</h3>
+
+<div class="check">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Demographic Parity
+
+</div>
+
+<div class="check">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Equal Opportunity
+
+</div>
+
+<div class="check">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Equalized Odds
+
+</div>
+
+<div class="check">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Predictive Parity
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+
+<section>
+
+<div class="section-heading">
+
+<h2>
+
+Fairness Calculator
+
+</h2>
+
+<p>
+
+Select a fairness metric and simulate the evaluation of an AI model.
+
+</p>
+
+</div>
+
+<div class="hero-card" style="max-width:700px;margin:auto;">
+
+<label>
+
+<b>Select Fairness Tool</b>
+
+</label>
+
+<br><br>
+
+<select id="tool">
+
+<option>Fairlearn</option>
+
+<option>IBM AI Fairness 360</option>
+
+<option>Google What-If Tool</option>
+
+<option>SHAP</option>
+
+<option>Responsible AI Toolbox</option>
+
+</select>
+
+<br><br>
+
+<label>
+
+<b>Select Fairness Metric</b>
+
+</label>
+
+<br><br>
+
+<select id="metric">
+
+<option>Demographic Parity</option>
+
+<option>Equal Opportunity</option>
+
+<option>Equalized Odds</option>
+
+<option>Predictive Parity</option>
+
+</select>
+
+<br><br>
+
+<label>
+
+<b>Dataset Size</b>
+
+</label>
+
+<br><br>
+
+<input
+
+type="number"
+
+id="dataset"
+
+placeholder="Example: 1000"
+
+>
+
+<br><br>
+
+<button
+
+class="btn-primary"
+
+onclick="calculateFairness()"
+
+>
+
+Evaluate
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= RESULT ================= -->
+
+<section>
+
+<div class="section-heading">
+
+<h2>
+
+Evaluation Result
+
+</h2>
+
+</div>
+
+<div
+
+class="hero-card"
+
+style="max-width:700px;margin:auto;"
+
+>
+
+<h3>
+
+Fairness Score
+
+</h3>
+
+<h1
+
+id="score"
+
+style="color:#8B5E3C;"
+
+>
+
+--
+
+</h1>
+
+<p>
+
+<b>Status :</b>
+
+<span id="status">
+
+Not Evaluated
+
+</span>
+
+</p>
+
+<br>
+
+<p id="recommendation">
+
+Run the evaluation to view the result.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= FAIRNESS METRICS ================= -->
+
+<section>
+
+    <div class="section-heading">
+
+        <h2>Understanding Fairness Metrics</h2>
+
+        <p>
+
+            Different fairness metrics are used depending on the
+            application and the ethical requirements of an AI system.
+
+        </p>
+
+    </div>
+
+    <div class="tools-grid">
+
+        <div class="tool-card">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <h3>Demographic Parity</h3>
+
+            <p>
+
+                Ensures different demographic groups receive positive
+                outcomes at approximately the same rate.
+
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <i class="fa-solid fa-user-check"></i>
+
+            <h3>Equal Opportunity</h3>
+
+            <p>
+
+                People who truly qualify should have an equal chance of
+                receiving a positive prediction.
+
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>Equalized Odds</h3>
+
+            <p>
+
+                Both true positive and false positive rates should be
+                similar across demographic groups.
+
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+            <h3>Predictive Parity</h3>
+
+            <p>
+
+                Positive predictions should be equally reliable for every
+                demographic group.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= BEST PRACTICES ================= -->
+
+<section>
+
+    <div class="section-heading">
+
+        <h2>Tips for Building Fair AI</h2>
+
+    </div>
+
+    <div class="principles">
+
+        <div class="card">
+
+            <i class="fa-solid fa-database"></i>
+
+            <h3>Balanced Dataset</h3>
+
+            <p>
+
+                Use representative data collected from diverse
+                populations.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <h3>Evaluate Regularly</h3>
+
+            <p>
+
+                Measure fairness after every model update and training
+                cycle.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-arrows-rotate"></i>
+
+            <h3>Reduce Bias</h3>
+
+            <p>
+
+                Apply bias mitigation techniques whenever unfair
+                outcomes are detected.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>Human Oversight</h3>
+
+            <p>
+
+                Keep humans involved in important AI-based decisions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div>
+
+            <h3>FairLens</h3>
+
+            <p>
+
+                AI Ethics & Fairness Explorer
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Navigation</h4>
+
+            <a href="index.html">Home</a>
+
+            <a href="ethics.html">AI Ethics</a>
+
+            <a href="tools.html">Fairness Tools</a>
+
+            <a href="resources.html">Resources</a>
+
+        </div>
+
+        <div>
+
+            <h4>Project</h4>
+
+            <p>
+
+                Social Internship Project
+
+                <br>
+
+                KIET Group of Institutions
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 FairLens | Developed by Vishesh Agrawal
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="playground.js"></script>
+
+</body>
+
+</html>
